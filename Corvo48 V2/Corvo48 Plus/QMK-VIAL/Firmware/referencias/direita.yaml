@@ -1,0 +1,1046 @@
+units:
+  # Espaçamento MX
+  kx: u
+  ky: u
+
+  # Tamanho real das keycaps
+  keycap_x: 18.1
+  keycap_y: 18.1
+
+  # Recorte da plate para Choc V1/V2
+  plate_x: 13.8
+  plate_y: 13.8
+
+  # Mantemos estas variáveis para uso posterior no contorno
+  px: kx + 2
+  py: ky + 2
+
+  # Posição original utilizada pelo Corvo
+  starting_x: -10
+  starting_y: -150
+
+
+points:
+  zones:
+
+    # ─────────────────────────────────────────────
+    # MATRIZ PRINCIPAL
+    # ─────────────────────────────────────────────
+    matrix:
+      key:
+        padding: 1ky
+        spread: 1kx
+
+      anchor:
+        shift: [starting_x, starting_y]
+
+      columns:
+
+        c1:
+          key:
+            column_net: C1
+
+        c2:
+          key:
+            column_net: C2
+
+        c3:
+          key:
+            stagger: u/4
+            column_net: C3
+
+        c4:
+          key:
+            stagger: u/8
+            column_net: C4
+          rows.r4.skip: true
+
+        c5:
+          key:
+            stagger: -u/8
+            column_net: C5
+          rows.r4.skip: true
+
+        c6:
+          key:
+            stagger: -u/8
+            column_net: C6
+          rows.r4.skip: true
+
+      rows:
+
+        r4:
+          row_net: R4
+
+        r3:
+          row_net: R3
+
+        r2:
+          row_net: R2
+
+        r1:
+          row_net: R1
+
+
+    # ─────────────────────────────────────────────
+    # THUMB CLUSTER
+    # ─────────────────────────────────────────────
+    thumbfan:
+
+      anchor:
+        - ref: matrix_c4_r3
+          shift: [12, -25]
+
+      columns:
+
+        c4:
+          key:
+            column_net: C4
+
+        c5:
+          key:
+            splay: -15
+            stagger: -2.7
+            spread: u + 2
+            column_net: C5
+
+        c6:
+          key:
+            splay: 75
+            stagger: -3
+            spread: u + 2.5
+            column_net: C6
+
+      rows:
+
+        r0:
+          row_net: R4
+
+
+
+  # ─────────────────────────────────────────────
+  # ESPELHAMENTO PARA A METADE DIREITA
+  # ─────────────────────────────────────────────
+  mirror:
+    ref: matrix_c6_r2
+    distance: 100
+
+
+# ─────────────────────────────────────────────
+# SOMENTE PARA VISUALIZAÇÃO
+# ─────────────────────────────────────────────
+outlines:
+  
+
+  keys:
+    - what: rectangle
+      where: /^mirror_(matrix|thumbfan)_/
+      size: [keycap_x, keycap_y]
+
+  knob_encoder:
+    - what: circle
+      where:
+        ref: mirror_matrix_c6_r3
+        shift: [1.14kx, 0.05ky]
+      radius: 10.1
+
+  _outline_right:
+    - what: polygon
+      operation: stack
+      fillet: 1
+      points:
+
+        - ref: mirror_matrix_c1_r1
+          shift: [-0.4762px, 0.4762py]
+
+        - ref: mirror_matrix_c2_r1
+          shift: [0.4286px, 0.4762py]
+
+               # 3ª tecla da primeira fileira = matrix_c3_r1
+        - ref: mirror_matrix_c2_r1
+          shift: [0.4286px, 0.7024py]
+
+        - ref: mirror_matrix_c2_r1
+          shift: [1.3333px, 0.7024py]
+
+        # 4ª tecla permanece como está por enquanto
+        - ref: mirror_matrix_c2_r1
+          shift: [1.3333px, 0.8155py]
+
+        - ref: mirror_matrix_c2_r1
+          shift: [2.2857px, 0.8155py]
+
+        # 5ª tecla da primeira fileira = matrix_c5_r1
+        - ref: mirror_matrix_c2_r1
+          shift: [2.2857px, 0.7024py]
+
+        - ref: mirror_matrix_c2_r1
+          shift: [3.1905px, 0.7024py]
+
+        # 6ª tecla da primeira fileira = matrix_c6_r1
+        - ref: mirror_matrix_c2_r1
+          shift: [3.1905px, 0.5893py]
+
+        - ref: mirror_matrix_c2_r1
+          shift: [5.17px + 0.03kx, 0.5893py]
+
+        - ref: mirror_matrix_c2_r1
+          shift: [5.17px + 0.03kx, -2.695py]
+
+      
+
+        # Região dos thumbs
+
+        # canto inferior esquerdo da mesma thumb
+        - ref: mirror_thumbfan_c6_r0
+          shift: [-0.4762px, -0.4762py]
+
+        - ref: mirror_thumbfan_c5_r0
+          shift: [0.4762px, -0.4762py]
+
+        - ref: mirror_thumbfan_c5_r0
+          shift: [0.4762px, -0.4762py]
+
+        - ref: mirror_thumbfan_c5_r0
+          shift: [-0.4762px, -0.4762py]
+
+        - ref: mirror_thumbfan_c4_r0
+          shift: [-0.4762px, -0.4762py]
+
+        - ref: mirror_thumbfan_c4_r0
+          shift: [-0.4762px, 0.7143py]
+
+        - ref: mirror_thumbfan_c4_r0
+          shift: [-1px, 0.7143py]
+
+        - ref: mirror_thumbfan_c4_r0
+          shift: [-1px, -0.3036py]
+
+
+        # linha reta por baixo da C3
+        - ref: mirror_matrix_c2_r4
+          shift: [0.4762px, -0.25py]
+
+        # degrau para C1/C2
+        - ref: mirror_matrix_c2_r4
+          shift: [0.4762px, -0.4762py]
+
+        # linha inferior de C1/C2
+        - ref: mirror_matrix_c1_r4
+          shift: [-0.4762px, -0.4762py]
+
+        # Continua RETO por baixo de C1/C2
+        - ref: mirror_matrix_c1_r4
+          shift: [-0.4762px, -0.4762py]
+
+          
+
+  # ─────────────────────────────────────────────
+  # VISUALIZAÇÃO DA METADE DIREITA
+  # ─────────────────────────────────────────────
+  combo_right:
+    board:
+      name: _outline_right
+
+    keycaps:
+      operation: stack
+      name: keys
+
+    knob:
+      operation: stack
+      name: knob_encoder
+
+
+  # ─────────────────────────────────────────────
+  # RECORTES DOS SWITCHES - LADO DIREITO
+  # ─────────────────────────────────────────────
+  plate_holes_right:
+    - what: rectangle
+      where: /^mirror_(matrix|thumbfan)_/
+      size: [plate_x, plate_y]
+
+
+  # ─────────────────────────────────────────────
+  # PLATE COMPLETA - LADO DIREITO
+  # ─────────────────────────────────────────────
+  plate_right:
+    board:
+      name: _outline_right
+
+    switches:
+      operation: subtract
+      name: plate_holes_right
+
+cases:
+
+  # ─────────────────────────────────────────────
+  # PLATE DIREITA - TESTE DE IMPRESSÃO 3D
+  # ─────────────────────────────────────────────
+  plate_right_test:
+    - what: outline
+      name: plate_right
+      extrude: 1.2
+
+pcbs:
+
+  # ═════════════════════════════════════════════
+  # PCB DIREITA
+  # ═════════════════════════════════════════════
+  corvo48_right:
+    template: kicad8
+
+    outlines:
+      main:
+        outline: _outline_right
+
+    footprints:
+
+      # ─────────────────────────────────────────
+      # SWITCHES CHOC V1 / V2
+      # ─────────────────────────────────────────
+      switches:
+        what: ceoloide/switch_choc_v1_v2
+        where: /^mirror_(matrix|thumbfan)_/
+
+        params:
+          side: B
+          reversible: false
+          hotswap: true
+
+          choc_v1_support: true
+          choc_v2_support: true
+          include_stabilizer_pad: false
+
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+
+          include_keycap: true
+          keycap_width: 18.1
+          keycap_height: 18.1
+
+        adjust:
+          rotate: 180
+
+
+      # ─────────────────────────────────────────
+      # DIODOS
+      # ─────────────────────────────────────────
+      diodes:
+        what: ceoloide/diode_tht_sod123
+        where: /^mirror_(matrix|thumbfan)_/
+
+        params:
+          side: B
+          reversible: false
+          include_tht: false
+
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+
+        adjust:
+          shift: [8.5, 3]
+          rotate: -270
+
+
+      # ─────────────────────────────────────────
+      # NICE!NANO - LADO DIREITO
+      # ─────────────────────────────────────────
+      nicenano:
+        what: ceoloide/mcu_nice_nano
+
+        where:
+          ref: mirror_matrix_c6_r1
+          shift: [1.14kx, -0.35ky]
+
+        params:
+          side: F
+          reversible: false
+          reverse_mount: true
+
+          # OLED
+          P2: SDA
+          P3: SCL
+
+          # Linhas
+          P4: R1
+          P5: R2
+          P6: R3
+          P7: R4
+
+          # Colunas
+          P21: C1
+          P20: C2
+          P19: C3
+          P18: C4
+          P15: C5
+          P14: C6
+
+          # Encoder
+          P8: ENC_A    # GP8
+          P9: ENC_B    # GP9
+          P10: ENC_SW  # GP21
+
+          # LED
+          P1: LED_DATA   # GP0
+
+          # TRRS
+          P0: TRRS_DATA  # GP1
+    
+          show_instructions: false
+          
+      # ─────────────────────────────────────────
+      # CONECTOR DA BATERIA - DIREITO
+      # ─────────────────────────────────────────
+      battery_connector:
+        what: ceoloide/battery_connector_jst_ph_2
+
+        where:
+          ref: mirror_matrix_c6_r2
+          shift: [1.14kx, 1.43ky]
+          rotate: -0
+
+        params:
+          side: B
+          reversible: false
+          BAT_P: BAT_P
+          BAT_N: GND
+
+
+      # ─────────────────────────────────────────
+      # CHAVE LIGA / DESLIGA - DIREITO
+      # ─────────────────────────────────────────
+      on_off_switch:
+        what: ceoloide/power_switch_smd_side
+
+        where:
+          ref: mirror_matrix_c6_r2
+          shift: [1.64kx, -0.55ky]
+          rotate: 180
+
+        params:
+          side: F
+          reversible: false
+          from: BAT_P
+          to: RAW
+
+
+      # ─────────────────────────────────────────
+      # RESET - DIREITO
+      # ─────────────────────────────────────────
+      reset_switch:
+        what: ceoloide/reset_switch_smd_side
+
+        where:
+          ref: mirror_matrix_c6_r2
+          shift: [1.64kx, -1.1ky]
+          rotate: -90
+
+        params:
+          side: F
+          reversible: false
+          from: GND
+          to: RST
+      
+      
+      # ─────────────────────────────────────────
+      # TRRS - LADO DIREITO
+      # ─────────────────────────────────────────
+      trrs:
+        what: ceoloide/trrs_pj320a
+
+        where:
+          ref: mirror_matrix_c6_r2
+          shift: [1.69kx, -1.55ky]
+          rotate: -90
+
+        params:
+          side: F
+          reversible: false
+          symmetric: false
+
+          TP: VCC
+          R1: TRRS_NC
+          R2: TRRS_DATA
+          SL: GND
+          
+      # ─────────────────────────────────────────
+      # OLED - LADO DIREITO
+      # ─────────────────────────────────────────
+      oled:
+        what: ceoloide/display_ssd1306
+
+        where:
+          ref: mirror_matrix_c6_r2
+          shift: [1.14kx, 0.45ky]
+
+        params:
+          side: F
+          reversible: false
+
+          SDA: SDA
+          SCL: SCL
+          VCC: VCC
+          GND: GND
+
+      # ─────────────────────────────────────────
+      # ENCODER - LADO DIREITO
+      # ─────────────────────────────────────────
+      encoder:
+        what: ceoloide/rotary_encoder_ec11_ec12
+
+        where:
+          ref: mirror_matrix_c6_r3
+          shift: [1.14kx, 0.05ky]
+          rotate: -90
+
+        params:
+          side: F
+          reversible: false
+
+          A: ENC_A
+          B: GND
+          C: ENC_B
+
+          S1: ENC_SW
+          S2: GND
+
+          include_momentary_switch_pads: true   
+
+      # ─────────────────────────────────────────
+      # RGB POR TECLA - 24x SK6812MINI-E
+      # Cadeia: GP0/LED_DATA -> RGB01 -> ... -> RGB24 -> LED_END
+      # ─────────────────────────────────────────
+      rgb_01:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c6_r1
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_01
+          P3: GND
+          P4: LED_DATA
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_02:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c5_r1
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_02
+          P3: GND
+          P4: LED_01
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_03:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c4_r1
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_03
+          P3: GND
+          P4: LED_02
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_04:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c3_r1
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_04
+          P3: GND
+          P4: LED_03
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_05:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c2_r1
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_05
+          P3: GND
+          P4: LED_04
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_06:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c1_r1
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_06
+          P3: GND
+          P4: LED_05
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_07:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c1_r2
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_07
+          P3: GND
+          P4: LED_06
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_08:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c2_r2
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_08
+          P3: GND
+          P4: LED_07
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_09:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c3_r2
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_09
+          P3: GND
+          P4: LED_08
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_10:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c4_r2
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_10
+          P3: GND
+          P4: LED_09
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_11:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c5_r2
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_11
+          P3: GND
+          P4: LED_10
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_12:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c6_r2
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_12
+          P3: GND
+          P4: LED_11
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_13:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c6_r3
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_13
+          P3: GND
+          P4: LED_12
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_14:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c5_r3
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_14
+          P3: GND
+          P4: LED_13
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_15:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c4_r3
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_15
+          P3: GND
+          P4: LED_14
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_16:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c3_r3
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_16
+          P3: GND
+          P4: LED_15
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_17:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c2_r3
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_17
+          P3: GND
+          P4: LED_16
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_18:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c1_r3
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_18
+          P3: GND
+          P4: LED_17
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_19:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c1_r4
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_19
+          P3: GND
+          P4: LED_18
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_20:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c2_r4
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_20
+          P3: GND
+          P4: LED_19
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_21:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_matrix_c3_r4
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_21
+          P3: GND
+          P4: LED_20
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_22:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_thumbfan_c4_r0
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_22
+          P3: GND
+          P4: LED_21
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_23:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_thumbfan_c5_r0
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_23
+          P3: GND
+          P4: LED_22
+
+          include_traces_vias: false
+          include_courtyard: false
+
+      rgb_24:
+        what: ceoloide/led_sk6812mini-e
+
+        where:
+          ref: mirror_thumbfan_c6_r0
+          shift: [0, 5]
+
+        params:
+          side: B
+          reversible: false
+          reverse_mount: true
+
+          P1: VCC
+          P2: LED_END
+          P3: GND
+          P4: LED_23
+
+          include_traces_vias: false
+          include_courtyard: false
+
+
+      # ─────────────────────────────────────────
+      # FUROS DE FIXAÇÃO - LADO DIREITO
+      # ─────────────────────────────────────────
+      screwhole1:
+        what: ceoloide/mounting_hole_plated
+        where:
+          ref: mirror_matrix_c1_r1
+          shift: [0.5kx, -0.5ky]
+
+
+      screwhole2:
+        what: ceoloide/mounting_hole_plated
+        where:
+          ref: mirror_matrix_c1_r3
+          shift: [0.5kx, -0.5ky]
+
+
+      screwhole3:
+        what: ceoloide/mounting_hole_plated
+        where:
+          ref: mirror_matrix_c5_r1
+          shift: [0.5kx, -0.6ky]
+
+
+      screwhole4:
+        what: ceoloide/mounting_hole_plated
+        where:
+          ref: mirror_matrix_c4_r3
+          shift: [0.5kx, -0.65ky]
+
+
+      screwhole5:
+        what: ceoloide/mounting_hole_plated
+        where:
+          ref: mirror_matrix_c6_r3
+          shift: [0.45kx, -0.8ky]
+
+
+      # ─────────────────────────────────────────
+      # FUROS DA TAMPA DO OLED - LADO DIREITO
+      # ─────────────────────────────────────────
+      display_cover_hole1:
+        what: ceoloide/mounting_hole_npth
+        where:
+          ref: mirror_matrix_c6_r3
+          shift: [0.7kx, -0.7ky]
+
+
+      display_cover_hole2:
+        what: ceoloide/mounting_hole_npth
+        where:
+          ref: mirror_matrix_c6_r3
+          shift: [1.5kx, -1.2ky]
